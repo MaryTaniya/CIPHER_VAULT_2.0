@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipher Vault 2.0 - Cryptographic Workbench</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-effects">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Main Header -->
+    <header class="app-header">
+      <div class="logo-container">
+        <div class="shield-icon">🛡️</div>
+        <div>
+          <h1>CIPHER VAULT <span class="badge">2.0</span></h1>
+          <p class="subtitle">Multi-Algorithm Encryption & Decryption Suite</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="vault-grid">
+      <!-- Sidebar Panel: Category & Algorithm Selection -->
+      <aside class="sidebar-panel">
+        <h2 class="panel-title">Select Algorithm</h2>
+        
+        <!-- Category 1: Substitution Ciphers -->
+        <div class="category-group">
+          <label class="category-label">1. Substitution Ciphers</label>
+          <div class="radio-stack">
+            <label class="algo-option active">
+              <input type="radio" name="cipher" value="caesar" checked>
+              <div class="option-content">
+                <span class="algo-name">Caesar Cipher</span>
+                <span class="algo-desc">Fixed-shift letter substitution</span>
+              </div>
+            </label>
+
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="atbash">
+              <div class="option-content">
+                <span class="algo-name">Atbash Cipher</span>
+                <span class="algo-desc">Reverse-alphabet mirror mapping</span>
+              </div>
+            </label>
+
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="rot13">
+              <div class="option-content">
+                <span class="algo-name">ROT13</span>
+                <span class="algo-desc">Symmetric 13-position shift</span>
+              </div>
+            </label>
+
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="monoalphabetic">
+              <div class="option-content">
+                <span class="algo-name">Monoalphabetic</span>
+                <span class="algo-desc">Custom scrambled key mapping</span>
+              </div>
+            </label>
+
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="playfair">
+              <div class="option-content">
+                <span class="algo-name">Playfair Cipher</span>
+                <span class="algo-desc">5x5 grid digram substitution</span>
+              </div>
+            </label>
+
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="vigenere">
+              <div class="option-content">
+                <span class="algo-name">Vigenère Cipher</span>
+                <span class="algo-desc">Polyalphabetic keyphrase encryption</span>
+              </div>
+            </label>
+
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="vernam">
+              <div class="option-content">
+                <span class="algo-name">Vernam / One-Time Pad</span>
+                <span class="algo-desc">Bitwise XOR key encryption</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category 2: Transposition Ciphers -->
+        <div class="category-group">
+          <label class="category-label">2. Transposition Ciphers</label>
+          <div class="radio-stack">
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="railfence">
+              <div class="option-content">
+                <span class="algo-name">Rail Fence Cipher</span>
+                <span class="algo-desc">Zig-zag rail pattern arrangement</span>
+              </div>
+            </label>
+
+            <label class="algo-option">
+              <input type="radio" name="cipher" value="columnar">
+              <div class="option-content">
+                <span class="algo-name">Columnar Transposition</span>
+                <span class="algo-desc">Grid column order scrambling</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Panel: Interactive Controls & Workarea -->
+      <section class="main-panel">
+        <!-- Broad Understanding & Process Explanation Card -->
+        <article class="info-card">
+          <div class="info-header">
+            <h3 id="algo-title">Caesar Cipher Overview</h3>
+            <span class="type-tag" id="algo-type">Substitution Cipher</span>
+          </div>
+          <p id="algo-description" class="info-text">
+            Shifts every letter in the alphabet by a fixed number of positions (e.g., a shift of 3 turns 'A' into 'D'). 
+            Mathematical Formula: <code>E_n(x) = (x + n) mod 26</code>
+          </p>
+          <div class="algo-features" id="algo-features">
+            <span class="feature-badge">Fixed Shift</span>
+            <span class="feature-badge">Symmetric</span>
+            <span class="feature-badge">26 Key Space</span>
+          </div>
+        </article>
+
+        <!-- Dynamic Parameter Controls -->
+        <div class="controls-card">
+          <h4 class="card-subtitle">Cipher Configuration</h4>
+          <div id="dynamic-controls" class="controls-wrapper">
+            <!-- Dynamically populated parameters by JS -->
+          </div>
+          
+          <div class="mode-selector">
+            <button class="mode-btn active" id="btn-encrypt" onclick="setMode('encrypt')">🔒 Encrypt</button>
+            <button class="mode-btn" id="btn-decrypt" onclick="setMode('decrypt')">🔓 Decrypt</button>
+          </div>
+        </div>
+
+        <!-- Input / Output Workspace -->
+        <div class="workspace-card">
+          <div class="io-group">
+            <div class="io-header">
+              <label for="input-text">Input Text (Plaintext / Ciphertext)</label>
+              <button class="action-link" onclick="clearInput()">Clear</button>
+            </div>
+            <textarea id="input-text" placeholder="Enter message here..." rows="4"></textarea>
+          </div>
+
+          <div class="io-group">
+            <div class="io-header">
+              <label for="output-text">Resulting Output</label>
+              <button class="action-link" onclick="copyOutput()">Copy Output</button>
+            </div>
+            <textarea id="output-text" readonly placeholder="Result will appear automatically..." rows="4"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Cipher Vault 2.0 &bull; Dark Royal Blue Interactive Cryptographic Workbench</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
